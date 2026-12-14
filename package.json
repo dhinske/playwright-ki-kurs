@@ -1,0 +1,51 @@
+{
+  "name": "playwright-ki-kurs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TestShop: Demo-Shop und Tests zum Kurs Playwright mit TypeScript und KI",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "npm run build && tsx --disable-warning=ExperimentalWarning app/backend/src/server.ts",
+    "start:test": "npm run build && tsx --disable-warning=ExperimentalWarning app/backend/src/server.ts --mode=test",
+    "dev:api": "tsx watch --disable-warning=ExperimentalWarning app/backend/src/server.ts --mode=test",
+    "dev:web": "vite",
+    "test": "playwright test",
+    "test:e2e": "playwright test tests/e2e",
+    "test:api": "playwright test tests/api",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "check": "npm run lint && npm run typecheck"
+  },
+  "dependencies": {
+    "cookie-parser": "1.4.7",
+    "express": "5.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.7",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/cookie-parser": "1.4.10",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-playwright": "2.12.2",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vite": "8.4.2"
+  }
+}

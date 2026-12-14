@@ -1,0 +1,8 @@
+node_modules/
+app/frontend/dist/
+playwright-report/
+test-results/
+blob-report/
+playwright/.auth/
+.env
+*.log

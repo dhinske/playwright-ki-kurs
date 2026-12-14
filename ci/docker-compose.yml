@@ -1,0 +1,16 @@
+# Lokales Jenkins für Modul 7. Start: docker compose -f ci/docker-compose.yml up -d --build
+# Danach http://localhost:8080 öffnen. Das Initialpasswort zeigt:
+# docker compose -f ci/docker-compose.yml exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+services:
+  jenkins:
+    build: ./jenkins
+    user: root
+    ports:
+      - '8080:8080'
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:

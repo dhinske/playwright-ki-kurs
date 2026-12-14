@@ -1,0 +1,4 @@
+app/frontend/dist
+playwright-report
+test-results
+*.md

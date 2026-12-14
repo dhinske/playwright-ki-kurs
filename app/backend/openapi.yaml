@@ -1,0 +1,310 @@
+openapi: 3.1.0
+info:
+  title: TestShop API
+  version: 1.0.0
+  description: REST-API des TestShops. Geschützte Endpunkte brauchen das Session-Cookie aus /api/auth/login.
+servers:
+  - url: http://localhost:3000/api
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: testshop_session
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+    User:
+      type: object
+      required: [id, email, name]
+      properties:
+        id: { type: integer }
+        email: { type: string, format: email }
+        name: { type: string }
+    Product:
+      type: object
+      required: [id, name, description, category, priceCents, stock, icon]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        description: { type: string }
+        category: { type: string }
+        priceCents: { type: integer, description: Bruttopreis in Cent }
+        stock: { type: integer }
+        icon: { type: string }
+    CartItem:
+      type: object
+      required: [id, productId, name, icon, priceCents, quantity, lineTotalCents]
+      properties:
+        id: { type: integer }
+        productId: { type: integer }
+        name: { type: string }
+        icon: { type: string }
+        priceCents: { type: integer }
+        quantity: { type: integer, minimum: 1, maximum: 99 }
+        lineTotalCents: { type: integer }
+    Cart:
+      type: object
+      required: [items, coupon, itemCount, subtotalCents, discountCents, totalCents, vatCents]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/CartItem' } }
+        coupon: { type: [string, 'null'] }
+        itemCount: { type: integer }
+        subtotalCents: { type: integer }
+        discountCents: { type: integer }
+        totalCents: { type: integer }
+        vatCents: { type: integer }
+    Address:
+      type: object
+      required: [name, street, zip, city]
+      properties:
+        name: { type: string }
+        street: { type: string }
+        zip: { type: string, pattern: '^\d{5}$' }
+        city: { type: string }
+    Order:
+      type: object
+      required:
+        [
+          orderNumber,
+          createdAt,
+          status,
+          shipping,
+          payment,
+          address,
+          items,
+          subtotalCents,
+          discountCents,
+          shippingCents,
+          totalCents,
+          vatCents,
+        ]
+      properties:
+        orderNumber: { type: string, example: TS-100001 }
+        createdAt: { type: string, format: date-time }
+        status: { type: string }
+        shipping: { type: string, enum: [standard, express] }
+        payment: { type: string, enum: [invoice, card] }
+        address: { $ref: '#/components/schemas/Address' }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              productId: { type: integer }
+              name: { type: string }
+              priceCents: { type: integer }
+              quantity: { type: integer }
+        subtotalCents: { type: integer }
+        discountCents: { type: integer }
+        shippingCents: { type: integer }
+        totalCents: { type: integer }
+        vatCents: { type: integer }
+paths:
+  /health:
+    get:
+      summary: Erreichbarkeit prüfen
+      responses:
+        '200': { description: OK }
+  /auth/login:
+    post:
+      summary: Anmelden
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '200': { description: Angemeldet, setzt das Session-Cookie }
+        '401': { description: E-Mail oder Passwort falsch }
+        '403': { description: Konto gesperrt }
+  /auth/logout:
+    post:
+      summary: Abmelden
+      responses:
+        '204': { description: Abgemeldet }
+  /auth/register:
+    post:
+      summary: Konto anlegen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: { type: string, minLength: 2 }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+      responses:
+        '201': { description: Konto angelegt und angemeldet }
+        '400': { description: Ungültige Eingabe }
+        '409': { description: E-Mail bereits vergeben }
+  /auth/me:
+    get:
+      summary: Angemeldeten Nutzer lesen
+      security: [{ session: [] }]
+      responses:
+        '200': { description: Nutzer }
+        '401': { description: Nicht angemeldet }
+  /products:
+    get:
+      summary: Produkte suchen und filtern
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: category, in: query, schema: { type: string } }
+        - { name: maxPrice, in: query, description: Höchstpreis in Euro, schema: { type: number } }
+        - { name: sort, in: query, schema: { type: string, enum: [name, price-asc, price-desc], default: name } }
+      responses:
+        '200':
+          description: Trefferliste
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  products: { type: array, items: { $ref: '#/components/schemas/Product' } }
+                  total: { type: integer }
+  /products/categories:
+    get:
+      summary: Alle Kategorien
+      responses:
+        '200': { description: Liste der Kategorien }
+  /products/{id}:
+    get:
+      summary: Produktdetail
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Produkt }
+        '404': { description: Nicht gefunden }
+  /cart:
+    get:
+      summary: Warenkorb lesen
+      security: [{ session: [] }]
+      responses:
+        '200':
+          { description: Warenkorb, content: { application/json: { schema: { $ref: '#/components/schemas/Cart' } } } }
+        '401': { description: Nicht angemeldet }
+  /cart/items:
+    post:
+      summary: Artikel hinzufügen
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productId]
+              properties:
+                productId: { type: integer }
+                quantity: { type: integer, minimum: 1, maximum: 99, default: 1 }
+      responses:
+        '201': { description: Aktualisierter Warenkorb }
+        '404': { description: Produkt nicht gefunden }
+        '409': { description: Nicht genügend auf Lager }
+  /cart/items/{id}:
+    patch:
+      summary: Menge ändern
+      security: [{ session: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [quantity]
+              properties:
+                quantity: { type: integer, minimum: 1, maximum: 99 }
+      responses:
+        '200': { description: Aktualisierter Warenkorb }
+        '404': { description: Artikel nicht im Warenkorb }
+    delete:
+      summary: Artikel entfernen
+      security: [{ session: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Aktualisierter Warenkorb }
+        '404': { description: Artikel nicht im Warenkorb }
+  /cart/coupon:
+    post:
+      summary: Gutschein einlösen
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code: { type: string }
+      responses:
+        '200': { description: Aktualisierter Warenkorb }
+        '400': { description: Ungültiger Gutschein }
+    delete:
+      summary: Gutschein entfernen
+      security: [{ session: [] }]
+      responses:
+        '200': { description: Aktualisierter Warenkorb }
+  /orders:
+    get:
+      summary: Eigene Bestellungen
+      security: [{ session: [] }]
+      responses:
+        '200': { description: Liste der Bestellungen }
+    post:
+      summary: Bestellung aus dem Warenkorb anlegen
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [address, shipping, payment]
+              properties:
+                address: { $ref: '#/components/schemas/Address' }
+                shipping: { type: string, enum: [standard, express] }
+                payment: { type: string, enum: [invoice, card] }
+                cardNumber: { type: string, description: Pflicht bei payment=card, 16 Ziffern }
+      responses:
+        '201':
+          {
+            description: Bestellung angelegt,
+            content:
+              {
+                application/json:
+                  { schema: { type: object, properties: { order: { $ref: '#/components/schemas/Order' } } } },
+              },
+          }
+        '400': { description: Ungültige Eingabe oder leerer Warenkorb }
+        '402': { description: Zahlung abgelehnt }
+        '409': { description: Nicht genügend auf Lager }
+  /orders/{orderNumber}:
+    get:
+      summary: Eine Bestellung lesen
+      security: [{ session: [] }]
+      parameters:
+        - { name: orderNumber, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Bestellung }
+        '404': { description: Nicht gefunden }
+  /test/reset:
+    post:
+      summary: Daten auf Seed-Stand zurücksetzen (nur Testmodus)
+      responses:
+        '204': { description: Zurückgesetzt }
