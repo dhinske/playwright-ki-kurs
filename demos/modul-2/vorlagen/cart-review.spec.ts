@@ -7,12 +7,17 @@ async function cartCount(page: Page): Promise<string | null> {
   return page.getByTestId('cart-count').textContent();
 }
 
-test('adds a product to the cart', async ({ page }) => {
-  await page.goto('/');
+test('adds a product to the cart', async ({ page, request }) => {
+  await request.post('/api/test/reset');
+  await page.goto('/anmelden');
+  await page.getByLabel('E-Mail').fill('kunde@testshop.de');
+  await page.getByLabel('Passwort').fill('Test1234!');
+  await page.getByRole('button', { name: 'Anmelden' }).click();
   await page.getByRole('link', { name: 'Kabellose Kopfhörer' }).click();
 
   await page.getByRole('button', { name: 'In den Warenkorb' }).click();
 
   const count = cartCount(page);
   expect(count).toBeTruthy();
+  await expect(page.getByRole('heading', { name: 'Kabellose Kopfhörer' })).toBeVisible();
 });

@@ -21,7 +21,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "check": "npm run lint && npm run typecheck"
+    "check": "npm run lint && npm run typecheck",
+    "exercise": "playwright test -c exercises/playwright.config.ts"
   },
   "dependencies": {
     "cookie-parser": "1.4.7",
