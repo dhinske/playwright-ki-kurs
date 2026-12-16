@@ -20,6 +20,7 @@
     "app/**/*.ts",
     "app/**/*.tsx",
     "tests/**/*.ts",
+    "demos/**/*.ts",
     "playwright.config.ts",
     "vite.config.ts",
     "eslint.config.js"
