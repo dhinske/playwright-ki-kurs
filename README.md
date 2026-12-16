@@ -69,6 +69,7 @@ tests/fixtures/ eigene Fixtures
 tests/data/     Testdaten
 tests/utils/    Hilfsfunktionen
 exercises/      Übungen pro Modul
+demos/          Demo-Code aus den Videos (ab Modul 2)
 ci/             Jenkins per Docker Compose
 ```
 
