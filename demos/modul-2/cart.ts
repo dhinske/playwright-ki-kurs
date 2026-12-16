@@ -7,7 +7,7 @@ export class Cart {
   private subtotalCents = 0;
 
   // Parameter Property: legt das Feld couponPercent an und setzt es in einem Schritt
-  constructor(private readonly couponPercent: number = 0) {}
+  constructor(private readonly couponPercent = 0) {}
 
   add(product: Product, quantity = 1): void {
     this.items.push({ product, quantity });
