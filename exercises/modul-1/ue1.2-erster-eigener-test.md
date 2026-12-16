@@ -52,3 +52,26 @@ npx playwright test tests/e2e/category.spec.ts
 ```
 
 Erwartet: `1 passed`. Danach die Gegenprobe aus den Akzeptanzkriterien.
+
+## Musterlösung
+
+`tests/e2e/category.spec.ts`:
+
+```ts
+import { expect, test } from '@playwright/test';
+
+test('shows four products in the category books', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByLabel('Kategorie').selectOption('Bücher');
+
+  await expect(page.getByRole('status')).toHaveText('4 Produkte gefunden');
+});
+```
+
+## Warum so?
+
+- **`getByLabel('Kategorie')`:** Die Auswahlliste hat eine sichtbare Beschriftung. So findet sie auch ein Mensch. Ein CSS-Selektor wie `select` bricht, sobald ein zweiter Filter dazukommt.
+- **Prüfung der Statusmeldung statt Zählen der Karten:** Die Meldung ist das, was der Kunde liest, und `toHaveText` wartet, bis die gefilterte Liste da ist.
+- **Alternative:** `page.goto('/?category=Bücher')` geht schneller, prüft aber nicht, dass der Filter in der Oberfläche funktioniert.
+- **Typischer Fehler:** `toContainText('4')` statt `toHaveText`. Das wäre auch bei „14 Produkte gefunden“ grün.

@@ -52,3 +52,19 @@ npm run exercise -- ue2.4
 ```
 
 Erwartet: 4 Checks grün, drei Tests und der ESLint-Check. Die Gegenprobe machst du von Hand.
+
+## Musterlösung
+
+1. In `loginAsCustomer` fehlte `await` vor `fill` für das Passwort. ESLint meldet es (`no-floating-promises`).
+2. In „applies the coupon SPAR10“ fehlte `await` vor `expect(…).toHaveText('71,99 €')`. ESLint meldet es doppelt. Die Zeile danach (`discount` sichtbar) entfällt, sie war nur Beiwerk.
+3. In „lists the added product in the cart“ prüfte `expect(isInCart(…)).toBeTruthy()` ein Promise. Die Hilfsfunktion fällt weg, stattdessen:
+
+   ```ts
+   await expect(page.getByRole('row', { name: 'Yogamatte' })).toBeVisible();
+   ```
+
+## Warum so?
+
+- **Fehler 1 ist grün durch Glück:** Playwright schickt die Befehle in der Reihenfolge, in der sie aufgerufen werden, deshalb hat das Passwort-Feld meist schon seinen Wert, wenn geklickt wird. Darauf verlassen darf sich ein Test nicht.
+- **Fehler 3 findet kein Werkzeug:** Ein Promise ist für `toBeTruthy` immer wahr. TypeScript erlaubt es, ESLint kennt die Hilfsfunktion nicht. Nur der Hover (`Promise<boolean>`) und die Gegenprobe zeigen es.
+- **Web-first-Assertion statt `await isInCart(…)`:** `await expect(locator).toBeVisible()` wartet, bis die Zeile erscheint. `isVisible()` schaut nur einmal nach und wird flaky, wenn der Warenkorb langsam lädt. Das lernst du in Modul 3 genauer.

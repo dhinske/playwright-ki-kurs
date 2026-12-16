@@ -60,3 +60,23 @@ npm run exercise -- ue2.1
 ```
 
 Erwartet: alle 6 Checks grün. Der erste Check führt die Typprüfung für den Ordner aus.
+
+## Musterlösung
+
+```ts
+export function lineTotal(line: CartLine): number {
+  return line.priceCents * line.quantity;
+}
+
+export function totalWithCoupon(subtotalCents: number, coupon?: string): number {
+  const percent = coupon === 'SPAR10' ? 10 : 0;
+  const discountCents = Math.round((subtotalCents * percent) / 100);
+  return subtotalCents - discountCents;
+}
+```
+
+## Warum so?
+
+- **Rabatt erst runden, dann abziehen:** So rechnet auch der Shop (`app/backend/src/pricing.ts`). Rechnest du stattdessen `Math.round(subtotalCents * 0.9)`, kommt bei manchen Beträgen ein Cent Unterschied heraus.
+- **`coupon?: string`** macht den Parameter optional. Ohne Fragezeichen müsste jeder Aufruf einen Code mitgeben.
+- **Typischer Fehler:** Den Rückgabetyp weglassen. TypeScript leitet ihn zwar ab, aber mit `: number` meldet der Editor sofort, wenn eine Funktion aus Versehen etwas anderes liefert.

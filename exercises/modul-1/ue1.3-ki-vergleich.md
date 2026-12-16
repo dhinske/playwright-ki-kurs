@@ -68,3 +68,21 @@ npx playwright test tests/e2e/category-ai.spec.ts
 ```
 
 Danach die Gegenprobe: Ändere im KI-Test und in deinem Test die Kategorie auf „Haushalt“, dort gibt es nur drei Produkte. Dein Test muss rot werden. Bleibt der KI-Test grün, hast du deinen wichtigsten Unterschied gefunden.
+
+## Musterlösung
+
+Claudes Test sieht bei jedem anders aus. Für den KI-Vorschlag oben sind das die wichtigsten Unterschiede zu deinem Test aus Ü1.2:
+
+| Unterschied | Bewertung | Warum |
+| --- | --- | --- |
+| `expect(count).toBeGreaterThan(0)` statt genau 4 | schlechter | Der Test bleibt grün, wenn der Filter falsch filtert. Bei „Haushalt“ (3 Produkte) ist er immer noch grün |
+| `page.waitForTimeout(1000)` | schlechter | Feste Wartezeit, in `CLAUDE.md` verboten. Macht den Test langsam und bei langsamem Shop trotzdem flaky |
+| Volle Adresse in `page.goto` | schlechter | Ignoriert `baseURL`, läuft nicht gegen eine andere Umgebung |
+| `locator('select').first()` und `locator('.card')` | schlechter | CSS statt Rolle oder Beschriftung, bricht bei Layout-Änderungen |
+| Deutscher Titel ohne Verhalten | schlechter | Projektregel: englische Titel, die ein Verhalten beschreiben |
+| `selectOption` zum Filtern | gleichwertig | Dieselbe Aktion wie in deiner Lösung |
+
+## Warum so?
+
+- Der KI-Test ist grün und sieht vernünftig aus. Erst die Gegenprobe mit „Haushalt“ zeigt, dass er die Anforderung gar nicht prüft. Genau dafür gibt es die dritte Prüfung: rot machen.
+- Mit `CLAUDE.md` im Projekt vermeidet Claude die meisten dieser Punkte. Das siehst du, wenn du Claude im Kursprojekt arbeiten lässt statt in einem Chat ohne Projektregeln.

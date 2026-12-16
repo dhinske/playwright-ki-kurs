@@ -61,3 +61,23 @@ npm run exercise -- ue2.3
 ```
 
 Erwartet: alle 4 Checks grün.
+
+## Musterlösung
+
+```ts
+remove(productId: number): void {
+  const index = this.items.findIndex((item) => item.product.id === productId);
+  const item = this.items[index];
+  if (!item) {
+    return;
+  }
+  this.items.splice(index, 1);
+  this.subtotalCents -= item.product.priceCents * item.quantity;
+}
+```
+
+## Warum so?
+
+- **`this.items[index]` statt sofort `splice`:** Bei einer unbekannten ID liefert `findIndex` `-1`. `this.items[-1]` ist `undefined`, und die Methode endet, ohne etwas zu ändern. `splice(-1, 1)` würde dagegen die letzte Position löschen.
+- **Zwischensumme mitführen:** Die Klasse speichert `subtotalCents`. Wer nur die Liste ändert, hat danach eine falsche Summe. Der Check „the coupon still applies after remove“ findet das.
+- **Alternative:** `subtotalCents` gar nicht speichern und in `total()` jedes Mal aus `items` berechnen. Das ist robuster, braucht aber `reduce`, das du in Modul 5 kennenlernst.

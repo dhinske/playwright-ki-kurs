@@ -60,3 +60,32 @@ npm run exercise -- ue2.2
 ```
 
 Erwartet: alle 3 Checks grün.
+
+## Musterlösung
+
+```ts
+export type ShippingMethod = 'standard' | 'express';
+
+export interface Address {
+  name: string;
+  street: string;
+  zip: string;
+  city: string;
+}
+
+export interface Order {
+  orderNumber: string;
+  shipping: ShippingMethod;
+  address: Address;
+  totalCents: number;
+  coupon?: string;
+}
+```
+
+In `orders-data.ts`: `'expres'` wird `'express'`, die zweite Adresse bekommt `city: 'Berlin'`, und `totalCents: '39,89'` wird `3989`.
+
+## Warum so?
+
+- **`type` für die Versandart, `interface` für Objekte:** die Faustregel aus Video 2.2.
+- **Fehler in den Daten beheben, nicht im Typ:** `totalCents: number | string` würde die Fehler verschwinden lassen, aber jede Rechnung mit dem Betrag unsicher machen. Genau das fängt `order-rules.ts` ab.
+- **`zip` als Text:** Postleitzahlen können mit 0 beginnen (`01067`). Als Zahl ginge die führende Null verloren.

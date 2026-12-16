@@ -53,3 +53,19 @@ npm test
 ```
 
 Erwartet: `1 passed`.
+
+## Musterlösung
+
+Es gibt keinen Code zu dieser Übung. So sieht das Ergebnis aus:
+
+```text
+$ npm test
+Running 1 test using 1 worker
+  ✓  1 [chromium] › tests/e2e/smoke.spec.ts:3:1 › shows the product list on the start page
+  1 passed
+```
+
+## Warum so?
+
+- `npm test` startet den Shop selbst im Testmodus (`webServer` in `playwright.config.ts`). Läuft er schon, nutzt Playwright den laufenden Shop. Deshalb musst du ihn für Tests nicht vorher starten.
+- Typische Fehler: Node.js zu alt, Port 3000 belegt, Browser nicht installiert. Alle drei sind in den Hinweisen beschrieben.

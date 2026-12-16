@@ -12,8 +12,8 @@ export const orders: Order[] = [
   },
   {
     orderNumber: 'B-1002',
-    shipping: 'expres',
-    address: { name: 'Kim Kunde', street: 'Teststraße 1', zip: '12345' },
-    totalCents: '39,89',
+    shipping: 'express',
+    address: { name: 'Kim Kunde', street: 'Teststraße 1', zip: '12345', city: 'Berlin' },
+    totalCents: 3989,
   },
 ];

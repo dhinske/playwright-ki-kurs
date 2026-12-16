@@ -1,4 +1,4 @@
-// Ü2.3 Klasse Cart: Ergänze die Methode remove(). Die Aufgabe steht in ue2.3-cart.md.
+// Ü2.3 Klasse Cart: Musterlösung
 
 export interface Product {
   id: number;
@@ -20,6 +20,16 @@ export class Cart {
   add(product: Product, quantity = 1): void {
     this.items.push({ product, quantity });
     this.subtotalCents += product.priceCents * quantity;
+  }
+
+  remove(productId: number): void {
+    const index = this.items.findIndex((item) => item.product.id === productId);
+    const item = this.items[index];
+    if (!item) {
+      return;
+    }
+    this.items.splice(index, 1);
+    this.subtotalCents -= item.product.priceCents * item.quantity;
   }
 
   itemCount(): number {
