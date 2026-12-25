@@ -69,3 +69,13 @@ npm run exercise -- ue3.1
 ```
 
 Erwartet: 2 Checks grün. Der erste führt deine Datei aus, der zweite prüft sie mit ESLint.
+
+## Musterlösung
+
+Siehe [`tests/e2e/register.spec.ts`](../../tests/e2e/register.spec.ts).
+
+## Warum so?
+
+- **Reset in `beforeEach`:** Ohne ihn wäre der erste Test nur beim ersten Lauf grün. Danach gibt es das Konto schon.
+- **Genauer Text der Meldung:** Alle Fehler erscheinen an derselben Stelle. Wer nur prüft, dass eine Meldung da ist, merkt nicht, wenn es die falsche ist.
+- **Passwort mit 7 Zeichen:** Das ist der Wert direkt an der Grenze. „kurz“ geht auch, findet aber nicht, wenn der Shop versehentlich schon 7 Zeichen erlaubt.

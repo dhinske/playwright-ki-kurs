@@ -10,22 +10,26 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('opens the detail page of a product', async ({ page }) => {
-  await page.locator('ul.product-grid > li:nth-child(4) > h2 > a').click();
+  await page.getByRole('link', { name: 'Kaffeemühle' }).click();
 
-  await expect(page.locator('article h1')).toHaveText('Kaffeemühle');
+  await expect(page.getByRole('heading', { name: 'Kaffeemühle', level: 1 })).toBeVisible();
 });
 
 test('shows the price of the headphones', async ({ page }) => {
-  await expect(page.locator('.card').nth(2).locator('p.price')).toHaveText('79,99 €');
+  const headphones = page.getByRole('listitem').filter({ hasText: 'Kabellose Kopfhörer' });
+
+  await expect(headphones).toContainText('79,99 €');
 });
 
 test('marks the smartwatch as sold out', async ({ page }) => {
-  await expect(page.locator('.card:nth-child(8) p:last-child')).toHaveText('Ausverkauft');
+  const smartwatch = page.getByRole('listitem').filter({ hasText: 'Smartwatch Sport' });
+
+  await expect(smartwatch.getByText('Ausverkauft')).toBeVisible();
 });
 
 test('finds a product with the search', async ({ page }) => {
-  await page.locator('form input').first().fill('Yogamatte');
-  await page.locator('header button').first().click();
+  await page.getByRole('searchbox').fill('Yogamatte');
+  await page.getByRole('button', { name: 'Suchen' }).click();
 
-  await expect(page.locator('main p').first()).toHaveText('1 Produkt gefunden');
+  await expect(page.getByRole('status')).toHaveText('1 Produkt gefunden');
 });

@@ -10,23 +10,20 @@ test('charges the discounted total for an order with coupon SPAR10', async ({ pa
   await page.getByRole('button', { name: 'Anmelden' }).click();
   await expect(page.getByText('Hallo, Kim Kunde')).toBeVisible();
 
-  await page.getByRole('listitem').nth(2).getByRole('link').click();
+  await page.getByRole('link', { name: 'Kabellose Kopfhörer' }).click();
   await page.getByRole('button', { name: 'In den Warenkorb' }).click();
   await page.getByRole('link', { name: 'Zum Warenkorb' }).click();
 
   await page.getByLabel('Gutscheincode').fill('SPAR10');
-  await page
-    .getByRole('button', { name: 'Einlösen' })
-    .click()
-    .catch(() => {});
+  await page.getByRole('button', { name: 'Einlösen' }).click();
+  await expect(page.getByTestId('discount')).toBeVisible();
   await page.getByRole('link', { name: 'Zur Kasse' }).click();
 
   await page.getByLabel('Straße und Hausnummer').fill('Teststraße 1');
   await page.getByLabel('PLZ').fill('12345');
   await page.getByLabel('Ort').fill('Berlin');
-  const total = await page.getByTestId('grand-total').innerText();
   await page.getByRole('button', { name: 'Jetzt kaufen' }).click();
 
   await expect(page.getByRole('heading', { name: 'Vielen Dank für Ihre Bestellung!' })).toBeVisible();
-  await expect(page.getByText('Gesamtbetrag')).toHaveText(`Gesamtbetrag: ${total}`);
+  await expect(page.getByText('Gesamtbetrag')).toHaveText('Gesamtbetrag: 71,99 €');
 });

@@ -61,3 +61,13 @@ npm run exercise -- ue3.4
 ```
 
 Erwartet: 4 Checks grün, dein Test und drei Prüfungen.
+
+## Musterlösung
+
+Der Test ist falsch, nicht der Shop. Vom Kopfhörer sind 25 Stück auf Lager, der Test bestellt 30. Der Shop lehnt mit Status 409 und „Nicht genügend Artikel auf Lager.“ ab, deshalb bleibt der Warenkorb bei 0. In der Lösung sind es 20 Stück, siehe [`large-quantity.check.ts`](ue3.4-fehlersuche/large-quantity.check.ts).
+
+## Warum so?
+
+- **Die Fehlermeldung zeigt nur die Folge:** „Expected 30, Received 0“ klingt nach einem Zählfehler im Shop. Erst der Schritt davor zeigt die Ablehnung.
+- **Testdaten ändern, nicht die Prüfung:** Wer stattdessen 0 erwartet, bekommt einen grünen Test, der die große Menge nicht mehr prüft.
+- **Auch richtig:** Ein Produkt mit mehr Bestand, zum Beispiel 30 Yogamatten (35 auf Lager).

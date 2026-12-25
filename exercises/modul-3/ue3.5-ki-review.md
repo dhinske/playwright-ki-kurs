@@ -57,3 +57,17 @@ npm run exercise -- ue3.5
 ```
 
 Erwartet: 4 Checks grün, dein Test und drei Prüfungen. Der wichtigste heißt „the test fails when the shop deducts the coupon twice“.
+
+## Musterlösung
+
+1. **Der Vergleich prüft den Shop gegen sich selbst.** Der erwartete Betrag kam aus der Kasse. Rechnet der Shop falsch, sind beide Beträge gleich falsch. In der Lösung steht `71,99 €` fest im Test.
+2. **`.catch(() => {})` verschluckt Fehler.** Scheitert der Klick auf „Einlösen“, läuft der Test ohne Gutschein weiter. In der Lösung fällt es weg, und der Test wartet, bis der Rabatt zu sehen ist.
+3. **Das Produkt wird über seine Position gewählt.** `nth(2)` ist nur zufällig der Kopfhörer. In der Lösung wählt der Test ihn über den Namen.
+
+Siehe [`coupon-order.check.ts`](ue3.5-ki-review/coupon-order.check.ts).
+
+## Warum so?
+
+- **Grün heißt nicht geprüft:** Der KI-Test war grün, sauber formatiert und ohne ESLint-Meldung. Erst der fehlerhafte Shop hat gezeigt, dass er nichts findet.
+- **Auf den Rabatt warten:** Ohne diese Zeile könnte der Test zur Kasse gehen, bevor der Gutschein gespeichert ist.
+- **Schwäche 1 ist die wichtigste:** Nur sie versteckt den Rechenfehler. Die beiden anderen machen den Test unzuverlässig und verdecken andere Fehler.

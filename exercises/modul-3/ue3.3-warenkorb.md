@@ -62,3 +62,14 @@ npm run exercise -- ue3.3
 ```
 
 Erwartet: 2 Checks grün. Der erste führt deine Datei aus, der zweite prüft sie mit ESLint.
+
+## Musterlösung
+
+Siehe [`tests/e2e/cart-changes.spec.ts`](../../tests/e2e/cart-changes.spec.ts).
+
+## Warum so?
+
+- **Fester Betrag `49,98 €`:** Du rechnest ihn selbst aus. Nur so fällt auf, wenn der Shop falsch rechnet.
+- **Zwei Prüfungen beim Entfernen:** Nur „Yogamatte ist weg“ wäre auch grün, wenn der Shop den ganzen Warenkorb leert.
+- **Hilfsfunktion wartet auf die Meldung:** Sonst öffnet der Test den Warenkorb womöglich, bevor der Artikel gespeichert ist.
+- **Anmeldung in `beforeEach`:** Sie steht jetzt in mehreren Dateien. Wie du das einmal für alle löst, zeigt Modul 4.

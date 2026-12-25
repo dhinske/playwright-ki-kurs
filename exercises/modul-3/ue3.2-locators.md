@@ -55,3 +55,13 @@ npm run exercise -- ue3.2
 ```
 
 Erwartet: 7 Checks grün, deine vier Tests und drei Prüfungen.
+
+## Musterlösung
+
+Siehe [`product-list.check.ts`](ue3.2-locators/product-list.check.ts).
+
+## Warum so?
+
+- **Rolle und Name statt Position:** „Der Link Kaffeemühle“ bleibt richtig, egal wie sortiert wird. „Der vierte Eintrag“ meint nach dem Umsortieren ein anderes Produkt.
+- **Erst eingrenzen, dann prüfen:** Einen Preis gibt es auf der Seite 16-mal. `filter({ hasText: … })` wählt den Listeneintrag über den Produktnamen, erst darin wird geprüft.
+- **`toContainText` beim Preis:** Der Preis hat keine eigene Rolle und keine Test-ID. Im eingegrenzten Listeneintrag reicht der Text.
