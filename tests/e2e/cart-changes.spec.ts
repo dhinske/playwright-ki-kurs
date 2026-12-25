@@ -34,8 +34,8 @@ test.describe('cart changes', () => {
 
     await page.getByRole('button', { name: 'Yogamatte entfernen' }).click();
 
-    await expect(page.getByRole('row', { name: 'Yogamatte' })).toBeHidden();
     await expect(page.getByRole('row', { name: 'Springseil' })).toBeVisible();
+    await expect(page.getByRole('row', { name: 'Yogamatte' })).toBeHidden();
   });
 
   test('shows a hint when the cart is empty', async ({ page }) => {

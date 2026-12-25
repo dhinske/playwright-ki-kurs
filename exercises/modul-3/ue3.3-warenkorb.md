@@ -73,5 +73,6 @@ Siehe [`tests/e2e/cart-changes.spec.ts`](../../tests/e2e/cart-changes.spec.ts).
 
 - **Fester Betrag `49,98 €`:** Du rechnest ihn selbst aus. Nur so fällt auf, wenn der Shop falsch rechnet.
 - **Zwei Prüfungen beim Entfernen:** Nur „Yogamatte ist weg“ wäre auch grün, wenn der Shop den ganzen Warenkorb leert.
+- **Erst sichtbar, dann verschwunden:** Solange der Warenkorb lädt, ist auch die Yogamatte nicht zu sehen, und `toBeHidden()` ist sofort erfüllt. Umgekehrt sortiert bleibt der Test grün, selbst wenn du den Klick auf „Entfernen“ weglässt.
 - **Hilfsfunktion wartet auf die Meldung:** Sonst öffnet der Test den Warenkorb womöglich, bevor der Artikel gespeichert ist.
 - **Anmeldung in `beforeEach`:** Sie steht jetzt in mehreren Dateien. Wie du das einmal für alle löst, zeigt Modul 4.
