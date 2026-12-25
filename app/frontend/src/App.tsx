@@ -64,7 +64,9 @@ export function App() {
           <Route path="*" element={<h1>Seite nicht gefunden</h1>} />
         </Routes>
       </main>
-      <footer className="footer">TestShop · Demo-Anwendung zum Kurs „Playwright mit TypeScript und KI“</footer>
+      <footer className="footer">
+        TestShop · Demo-Anwendung zum Kurs „KI-Testagenten mit Playwright, TypeScript und Claude Code“
+      </footer>
     </>
   );
 }
