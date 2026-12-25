@@ -39,7 +39,17 @@ if (existsSync(distDir)) {
   });
 }
 
-app.listen(port, () => {
+app.listen(port, (error) => {
+  if (error) {
+    // Express übergibt auch Startfehler an diesen Callback. Ohne die Prüfung meldet der Shop „läuft“, obwohl er nicht antwortet.
+    const portInUse = (error as NodeJS.ErrnoException).code === 'EADDRINUSE';
+    console.error(
+      portInUse
+        ? `Port ${port} ist belegt, wahrscheinlich läuft dort noch ein TestShop. Beende ihn zuerst (Strg+C in seinem Terminal).`
+        : `TestShop konnte nicht starten: ${error.message}`,
+    );
+    process.exit(1);
+  }
   console.log(`TestShop läuft auf http://localhost:${port}`);
   if (testMode) console.log('Testmodus aktiv: POST /api/test/reset ist verfügbar.');
   const faults = activeFaults();
