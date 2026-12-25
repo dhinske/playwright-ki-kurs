@@ -17,6 +17,7 @@
     "test:e2e": "playwright test tests/e2e",
     "test:api": "playwright test tests/api",
     "test:ui": "playwright test --ui",
+    "demo": "playwright test -c demos/playwright.config.ts",
     "report": "playwright show-report",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

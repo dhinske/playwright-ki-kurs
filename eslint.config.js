@@ -27,7 +27,23 @@ export default tseslint.config(
       'playwright/no-wait-for-timeout': 'error',
       'playwright/no-focused-test': 'error',
       'playwright/prefer-web-first-assertions': 'error',
+      'playwright/no-skipped-test': ['warn', { allowConditional: true }],
     },
+  },
+  {
+    // Demos ab Modul 3 folgen denselben Regeln. vorlagen/ enthält absichtlich fehlerhafte Tests für die Videos.
+    files: ['demos/**/*.spec.ts'],
+    ignores: ['demos/**/vorlagen/**'],
+    ...playwright.configs['flat/recommended'],
+    rules: {
+      ...playwright.configs['flat/recommended'].rules,
+      'playwright/no-wait-for-timeout': 'error',
+      'playwright/no-skipped-test': ['warn', { allowConditional: true }],
+    },
+  },
+  {
+    files: ['demos/**/vorlagen/**/*.ts'],
+    rules: { '@typescript-eslint/no-unused-vars': 'off' },
   },
   {
     files: ['eslint.config.js'],

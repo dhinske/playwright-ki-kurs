@@ -52,6 +52,7 @@ Weitere Testdaten:
 | `npm run test:e2e` | nur UI-Tests |
 | `npm run test:api` | nur API-Tests |
 | `npm run test:ui` | Playwright UI Mode |
+| `npm run demo -- 3.2` | Endstand eines Videos ausführen (ab Modul 3, siehe `demos/`) |
 | `npm run report` | letzten HTML-Report öffnen |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript-Prüfung |
@@ -77,13 +78,19 @@ Die Daten liegen im Arbeitsspeicher und werden bei jedem Start neu angelegt. Im 
 
 Die REST-API ist in [`app/backend/openapi.yaml`](app/backend/openapi.yaml) beschrieben.
 
-## Fehlerschalter (Modul 6)
+## Fehlerschalter (ab Modul 3)
 
 Mit der Umgebungsvariable `SHOP_FAULTS` lassen sich gezielt Fehler einschalten, zum Beispiel:
 
 ```bash
+# macOS, Linux, Git Bash
 SHOP_FAULTS=slow-search npm run start:test
+
+# Windows PowerShell (gilt, bis du das Terminal schließt)
+$env:SHOP_FAULTS='slow-search'; npm run start:test
 ```
+
+Beende vorher einen laufenden Shop. Ist Port 3000 noch belegt, antwortet weiter der alte Shop ohne Fehler. Welche Schalter aktiv sind, zeigt <http://localhost:3000/api/test/faults>.
 
 | Schalter | Wirkung |
 | --- | --- |
