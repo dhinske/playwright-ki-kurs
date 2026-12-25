@@ -2,7 +2,7 @@
   "name": "playwright-ki-kurs",
   "version": "1.0.0",
   "private": true,
-  "description": "TestShop: Demo-Shop und Tests zum Kurs Playwright mit TypeScript und KI",
+  "description": "TestShop: Demo-Shop und Tests zum Kurs KI-Testagenten mit Playwright, TypeScript und Claude Code",
   "type": "module",
   "engines": {
     "node": ">=22.13"
@@ -17,6 +17,7 @@
     "test:e2e": "playwright test tests/e2e",
     "test:api": "playwright test tests/api",
     "test:ui": "playwright test --ui",
+    "demo": "playwright test -c demos/playwright.config.ts",
     "report": "playwright show-report",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
