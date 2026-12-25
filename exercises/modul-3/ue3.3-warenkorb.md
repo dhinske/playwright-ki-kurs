@@ -47,6 +47,8 @@ await page.getByRole('button', { name: 'Yogamatte entfernen' }).click();
 await expect(page.getByRole('row', { name: 'Yogamatte' })).toBeHidden();
 ```
 
+`toBeHidden()` ist auch dann erfüllt, wenn der Warenkorb noch gar nicht geladen ist. Prüfe deshalb zuerst, dass der andere Artikel zu sehen ist.
+
 Die Gesamtsumme hat die Test-ID `total`. Den Betrag rechnest du selbst aus: 2 × 24,99 €.
 
 </details>
