@@ -1,4 +1,4 @@
-# TestShop: Demo-Projekt zum Kurs „Playwright mit TypeScript und KI“
+# TestShop: Demo-Projekt zum Kurs „KI-Testagenten mit Playwright, TypeScript und Claude Code“
 
 Der TestShop ist ein kleiner Online-Shop, an dem du im Kurs Schritt für Schritt eine professionelle Testsuite mit Playwright, TypeScript und Claude Code aufbaust.
 

@@ -1,6 +1,6 @@
 # Projektregeln für Claude Code
 
-Dieses Repository ist das Demo-Projekt des Kurses „Playwright mit TypeScript und KI“. Es enthält den TestShop (`app/`) und die Playwright-Tests (`tests/`).
+Dieses Repository ist das Demo-Projekt des Kurses „KI-Testagenten mit Playwright, TypeScript und Claude Code“. Es enthält den TestShop (`app/`) und die Playwright-Tests (`tests/`).
 
 ## Befehle
 
