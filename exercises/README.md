@@ -29,6 +29,11 @@ Hier liegen die Übungen pro Modul (`modul-1/`, `modul-2/`, …). Jede Übung is
 | [Ü2.2](modul-2/ue2.2-bestellungen.md) | Typen für Bestellungen | 20 min |
 | [Ü2.3](modul-2/ue2.3-cart.md) | Klasse Cart erweitern | 20 min |
 | [Ü2.4](modul-2/ue2.4-await.md) | Fehlendes await | 20 min |
+| [Ü3.1](modul-3/ue3.1-registrierung.md) | Registrierung testen | 25 min |
+| [Ü3.2](modul-3/ue3.2-locators.md) | Brüchige Locators ersetzen | 20 min |
+| [Ü3.3](modul-3/ue3.3-warenkorb.md) | Warenkorb testen | 30 min |
+| [Ü3.4](modul-3/ue3.4-fehlersuche.md) | Fehlersuche mit dem Trace | 20 min |
+| [Ü3.5](modul-3/ue3.5-ki-review.md) | KI-Test prüfen und verbessern | 25 min |
 
 ## Hinweis zu Lint und Typecheck
 

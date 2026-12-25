@@ -90,7 +90,7 @@ SHOP_FAULTS=slow-search npm run start:test
 $env:SHOP_FAULTS='slow-search'; npm run start:test
 ```
 
-Beende vorher einen laufenden Shop. Ist Port 3000 noch belegt, antwortet weiter der alte Shop ohne Fehler. Welche Schalter aktiv sind, zeigt <http://localhost:3000/api/test/faults>.
+Beende vorher einen laufenden Shop mit Strg+C. Ist Port 3000 noch belegt, startet der neue nicht und sagt dir das. Welche Schalter aktiv sind, zeigt <http://localhost:3000/api/test/faults>.
 
 | Schalter | Wirkung |
 | --- | --- |
