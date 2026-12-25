@@ -3,7 +3,8 @@ import tseslint from 'typescript-eslint';
 import playwright from 'eslint-plugin-playwright';
 
 export default tseslint.config(
-  { ignores: ['node_modules', 'app/frontend/dist', 'playwright-report', 'test-results'] },
+  // exercises/ enthält absichtlich unfertigen Code. Die Selbstchecks prüfen ihn mit --no-ignore.
+  { ignores: ['node_modules', 'app/frontend/dist', 'playwright-report', 'test-results', 'exercises/modul-*/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   {
@@ -20,7 +21,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['tests/**/*.ts'],
+    files: ['tests/**/*.ts', 'exercises/**/*.ts'],
     ...playwright.configs['flat/recommended'],
     rules: {
       ...playwright.configs['flat/recommended'].rules,
